@@ -34,16 +34,17 @@ input,select,textarea{min-height:44px;padding:0 12px;border:1px solid var(--rule
 nav.pages{display:flex;gap:2px;flex:1;overflow-x:auto;align-self:stretch;scrollbar-width:none}
 nav.pages a{flex:none;display:flex;align-items:center;padding:0 13px;color:var(--mut);text-decoration:none;font-size:15px;font-weight:550;border-bottom:3px solid transparent;white-space:nowrap}
 nav.pages a[aria-current=page]{color:var(--ink);font-weight:750;border-color:var(--blue)}
-.stat{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);flex:none}.dots{display:flex;gap:3px}.dots span{width:6px;height:14px;border-radius:2px;background:var(--grey)}.dots span.on{background:var(--tea)}
+.stat{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);flex:none;margin-left:auto}.dots{display:flex;gap:3px}.dots span{width:6px;height:14px;border-radius:2px;background:var(--grey)}.dots span.on{background:var(--tea)}
 .av{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+@media(max-width:600px){.top .av,.top .dots{display:none}}
 @media(max-width:900px){.top .in{flex-wrap:wrap;gap:4px 14px;padding:8px 16px 0}nav.pages{order:3;flex-basis:100%;min-height:46px}.stat .lbl{display:none}}
 main{max-width:1400px;margin:0 auto;padding:32px 24px 56px}
 section.view{display:none;flex-direction:column;gap:26px}section.view.on{display:flex}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}.head p{margin:8px 0 0;color:var(--mut);max-width:70ch}
 .figs{display:flex;flex-wrap:wrap;border-block:1px solid var(--rule)}.figs>div{flex:1 1 180px;padding:14px 0 14px 22px;border-left:1px solid var(--rule)}.figs>div:first-child{border-left:0;padding-left:0}.figs .k{font-size:13px;color:var(--mut)}.figs .v{font-size:30px;margin-top:2px}
 @media(max-width:700px){.figs{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.figs>div{border-left:0;padding-left:0}.figs .v{font-size:24px}}
-.note{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:14px 16px;font-size:14.5px}
-.note.warn{border-color:var(--amb);background:var(--ambbg)}
+.note{border:1px solid var(--line);border-left:5px solid var(--grey);background:var(--card);border-radius:6px;padding:12px 16px;font-size:14.5px}
+.note.warn{border-left-color:var(--amb)}
 </style>
 <header class="top"><div class="in">
 <a class="brand" href="#week" aria-label="Gig Tower home">
@@ -58,21 +59,22 @@ section.view{display:none;flex-direction:column;gap:26px}section.view.on{display
 
 <main>
 <div id="banner"></div>
-<section class="view" id="v-login" aria-labelledby="h-login" style="max-width:560px;margin:6vh auto 0">
-<h1 id="h-login">Gig Tower</h1>
-<p class="mut" style="margin:0">Private workspace. Enter your n8n API address and key. They are saved only in this browser and never leave it except to call your own n8n.</p>
-<form id="loginForm" class="dlg" style="max-width:none" autocomplete="off">
-<label>n8n API URL (the Production URL of the Gig Tower API webhook)<input id="lgUrl" type="url" required placeholder="https://….app.n8n.cloud/webhook/gig-tower-api"></label>
+<section class="view" id="v-login" aria-labelledby="h-login" style="max-width:620px;margin:7vh auto 0;gap:22px">
+<style>.lg label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;font-weight:650;color:var(--mut)}</style>
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#141B2D"/><rect x="11" y="13" width="42" height="13" rx="3.2" fill="#fff"/><path d="M14.2 13H17V26H14.2A3.2 3.2 0 0 1 11 22.8V16.2A3.2 3.2 0 0 1 14.2 13Z" fill="#F0A202"/><rect x="22" y="29.5" width="20" height="9.5" rx="2.8" fill="#fff"/><path d="M24.8 29.5H26.6V39H24.8A2.8 2.8 0 0 1 22 36.2V32.3A2.8 2.8 0 0 1 24.8 29.5Z" fill="#5B8CFF"/><rect x="22" y="41" width="20" height="9.5" rx="2.8" fill="#fff"/><path d="M24.8 41H26.6V50.5H24.8A2.8 2.8 0 0 1 22 47.7V43.8A2.8 2.8 0 0 1 24.8 41Z" fill="#FF6A4D"/></svg>
+<div><h1 id="h-login">Gig Tower</h1><p class="mut" style="margin:10px 0 0;font-size:17px">Emails in. Plan out. A private workspace for one freelancer.</p></div>
+<form id="loginForm" class="strip lg" style="--tab:var(--blue)" autocomplete="off"><i></i><div style="flex:1;display:flex;flex-direction:column;gap:14px;padding:18px">
+<label>n8n API URL<input id="lgUrl" type="url" required placeholder="https://….app.n8n.cloud/webhook/gig-tower-api"></label>
 <label>Key<input id="lgKey" type="password" required autocomplete="off"></label>
 <p id="lgErr" class="tiny" style="color:var(--redt);margin:0"></p>
-<div class="acts"><button class="btn p" id="lgBtn">Unlock</button></div>
-</form>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span class="tiny mut">Kept only in this browser. Lock forgets them.</span><button class="btn p" id="lgBtn">Unlock</button></div>
+</div></form>
 </section>
 
 <style>
 .week{display:flex;overflow-x:auto;padding-bottom:6px}
 .day{flex:1 0 200px;border-left:1px solid var(--rule);padding:0 12px;display:flex;flex-direction:column;gap:10px}
-.day header{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:4px}.day header h3{margin:0;font-size:17px;font-weight:800;font-stretch:118%}
+.day header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:4px}.day header h3{margin:0;font-size:17px;font-weight:800;font-stretch:118%}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--mut)}.legend span{display:flex;align-items:center;gap:8px}.legend i{width:5px;height:16px;border-radius:2px}
 .approve{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px;border-left:5px solid var(--blue)}
 @media(max-width:700px){.week{flex-direction:column;overflow:visible}.day{flex:none;border-left:0;border-top:1px solid var(--rule);padding:12px 0}}
@@ -143,22 +145,21 @@ table.inv{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 </section>
 
 <style>
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
-.ccard{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.ccard .hd{display:flex;gap:12px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}.ccard .hd b{font-size:17px}
-.ccard .st{display:grid;grid-template-columns:repeat(3,1fr);padding:12px 16px;gap:8px}.ccard .st div{font-size:12.5px;color:var(--mut)}.ccard .st div b{display:block;color:var(--ink);font-size:18px}
-.ccard .ft{padding:12px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px}
-.res{display:flex;flex-direction:column;gap:6px;font-size:14px}.res a{color:var(--bluet);font-weight:600}
+.rows{display:flex;flex-direction:column;gap:8px}.col{flex:1;display:flex;flex-direction:column;min-width:0}
+.crow{display:grid;grid-template-columns:minmax(220px,1.2fr) minmax(250px,1.3fr) minmax(190px,1fr) auto;gap:10px 24px;align-items:center;padding:14px 16px}
+.cnum{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0}.cnum dt{font-size:12.5px;color:var(--mut)}.cnum dd{margin:0;font-size:19px}
+.crisk{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.crisk small{font-size:12.5px;color:var(--mut)}
+.res{display:flex;flex-direction:column;gap:8px;font-size:14px}.res:not(:empty){padding:12px 16px;border-top:1px dashed var(--line)}.res a{color:var(--bluet);font-weight:600}
+@media(max-width:900px){.crow{grid-template-columns:1fr}.crow>.btn{justify-self:start}}
 </style>
 <section class="view" id="v-clients" aria-labelledby="h-cl">
 <div class="head"><div><h1 id="h-cl">Clients</h1><p id="clSub">Loading…</p></div></div>
-<div class="cgrid" id="clGrid"></div>
+<div class="rows" id="clGrid"></div>
 </section>
 
 <style>
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
-.doc{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.doc .rank{font-size:12.5px;color:var(--mut)}.doc pre{margin:0;white-space:pre-wrap;font:14px/1.55 Archivo,sans-serif;color:var(--ink);max-height:260px;overflow:auto}
+.doc .sb{align-items:flex-start}.doc pre{margin:8px 0 0;white-space:pre-wrap;font:14px/1.6 Archivo,sans-serif;color:var(--ink)}
+.doc summary{cursor:pointer;color:var(--bluet);font-weight:650;font-size:14px;padding:4px 0}
 .qa{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:6px;padding:16px}
 </style>
 <section class="view" id="v-contracts" aria-labelledby="h-ct">
@@ -166,23 +167,22 @@ table.inv{width:100%;border-collapse:separate;border-spacing:0;background:var(--
 <form class="filters" id="docForm"><label for="docQ" style="position:absolute;left:-9999px">Search documents</label><input id="docQ" type="search" placeholder="Search by meaning, for example: who charges a late fee?"><button class="btn p">Search</button></form>
 <div class="qa"><h2>Ask about your contracts</h2><form class="filters" id="docAsk"><label for="docAq" style="position:absolute;left:-9999px">Question</label><input id="docAq" placeholder="What does the Orbit Apps contract say about revisions?"><button class="btn">Ask</button></form><div id="docAns" class="tiny"></div></div>
 <div id="docInfo" class="tiny mut"></div>
-<div class="dgrid" id="docGrid"></div>
+<div class="rows" id="docGrid"></div>
 </section>
 
 <style>
-.srv{display:flex;flex-wrap:wrap;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tea);border-radius:6px;padding:18px 20px}
-.srv .big{font-size:22px;font-weight:800;font-stretch:110%}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}.flow span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-weight:650}.flow em{color:var(--mut);font-style:normal}
-.tgrp{display:flex;flex-direction:column;gap:8px}.tgrp h3{margin:6px 0 0;font-size:14px;color:var(--mut);font-weight:650}
-.tool{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
-.tool .dot{width:9px;height:9px;border-radius:50%;background:var(--grey)}.tool .dot.ok{background:var(--tea)}.tool .dot.bad{background:var(--red)}
-.tool b{font-stretch:88%;font-size:15.5px}.tool .d{grid-column:2/-1;font-size:14px;color:var(--mut)}.tool .lu{grid-column:2/-1;font-size:13px;color:var(--mut)}
-.tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.flow{margin:0;font-size:14.5px;color:var(--mut)}.flow b{color:var(--ink);font-weight:650}
+.tgrp h3{margin:0 0 8px;font-size:17px;font-weight:800;font-stretch:118%}
+.tlist{border-top:1px solid var(--rule)}
+.tr{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:3px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.tr .dot{width:8px;height:8px;border-radius:50%;background:var(--grey)}.tr .dot.ok{background:var(--tea)}.tr .dot.bad{background:var(--red)}
+.tr b{font-stretch:85%;font-size:16px}.tr .d,.tr .lu{grid-column:2/-1;font-size:13.5px;color:var(--mut)}
+.tcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:30px 44px}
 </style>
 <section class="view" id="v-services" aria-labelledby="h-sv">
 <div class="head"><div><h1 id="h-sv">MCP Services</h1><p>The n8n MCP server behind Gig Tower: its tools, what each one may do, and when it last ran.</p></div><button class="btn" data-act="testall">Test all read tools</button></div>
-<div class="srv" id="srvCard"></div>
-<div class="flow" aria-label="How a request travels"><span>Gig Tower page</span><em>→</em><span>n8n Webhook (key check)</span><em>→</em><span>MCP Client</span><em>→</em><span>n8n MCP Server (x-api-key)</span><em>→</em><span>Gmail · Calendar · Sheets · Tavily · Vector store</span></div>
+<div class="figs" id="srvCard"></div>
+<p class="flow">A request travels: <b>Gig Tower page</b> → <b>n8n Webhook</b> (key check) → <b>MCP Client</b> → <b>Gig Tower MCP Server</b> (x-api-key) → <b>Gmail, Calendar, Sheets, Tavily, vector store</b>.</p>
 <div class="tcols" id="toolCols"></div>
 <div class="note" id="kbCard"></div>
 </section>
@@ -293,7 +293,7 @@ function renderWeek(){
    (busy||[]).filter(b=>ymd(new Date(b.start))===d).forEach(b=>items.push({tab:'var(--grey)',t:'Busy',m:hhmm(b.start)+'–'+hhmm(b.end)}));
    (plan&&plan.notes||[]).filter(n=>n.date===d).forEach(n=>items.push({tab:'var(--amb)',c:n.client,t:n.title,m:n.why}));
    (plan&&plan.blocks||[]).filter(b=>b.date===d).forEach(b=>items.push({tab:'var(--blue)',c:b.client,t:b.title,m:`${b.start}–${b.end} work block`,p:!b.saved,k:b.saved?'Saved':'Proposed'}))}
-  const nm=ds.length>1?'Weekend':nice(ds[0],{weekday:'short'});const dt=ds.length>1?nice(ds[0])+'–'+nice(ds[1]):nice(ds[0]);
+  const nm=ds.length>1?'Weekend':nice(ds[0],{weekday:'short'});const dt=ds.length>1?nice(ds[0],{day:'numeric'})+'–'+nice(ds[1]):nice(ds[0]);
   return `<section class="day" aria-label="${esc(nm)}"><header><h3>${esc(nm)}</h3><span class="tiny mut">${esc(dt)}</span></header>${items.length?items.map(x=>`<article class="strip${x.p?' prop':''}" style="--tab:${x.tab}"><i></i><div class="sb">${x.c?logo(x.c,28):''}<div><div class="stt">${esc(x.t)}</div><div class="smm">${esc(x.m||'')}</div>${x.k?`<span class="chip ${x.p?'b':'t'}" style="margin-top:4px">${esc(x.k)}</span>`:''}</div></div></article>`).join(''):'<p class="tiny mut" style="margin:0">Nothing planned</p>'}</section>`}).join('');
  renderPlanBox()}
 function renderPlanBox(){const b=$('#planBox'),btn=$('#planBtn');btn.disabled=planBusy||!cfg;btn.textContent=planBusy?'Planning…':plan?'Plan my week again':'Plan my week with AI';
@@ -356,12 +356,12 @@ function renderForecast(){const b=$('#fcBody');if(!inv){$('#fcSub').textContent=
 /* ---------- CLIENTS ---------- */
 function renderClients(){const g=$('#clGrid');if(!inv){$('#clSub').textContent='';g.innerHTML=noData('clients');return}const R=rows(),by={};R.forEach(r=>(by[r['Client']]=by[r['Client']]||[]).push(r));
  const cl=Object.entries(by).map(([n,a])=>{const paid=a.filter(r=>r._paid),pl=paid.filter(r=>dn(r['Paid On'])>dn(r['Due'])),late=a.filter(r=>r._late);return {n,a,email:(a.find(r=>r['Client Email'])||{})['Client Email']||'',billed:a.reduce((t,r)=>t+r._amt,0),paidAmt:paid.reduce((t,r)=>t+r._amt,0),wait:a.filter(r=>!r._paid).reduce((t,r)=>t+r._amt,0),late,paidLate:pl,paidN:paid.length}}).sort((x,y)=>y.late.length-x.late.length||y.wait-x.wait);
- $('#clSub').textContent=`${cl.length} clients from your invoice sheet, latest payment behaviour first.`;
- g.innerHTML=cl.map(c=>{const risk=c.late.length?['r','Late now: '+c.late.map(r=>`${r['Invoice ID']} (${r._late} days)`).join(', ')]:c.paidLate.length?['a',`Paid late before: ${c.paidLate.length} of ${c.paidN}`]:c.paidN?['t','Pays on time']:['g','No payments yet'];
-  return `<article class="ccard"><div class="hd">${logo(c.n,40)}<div><b>${esc(c.n)}</b><div class="tiny mut">${esc(c.email)}</div></div></div>
-  <div class="st"><div>Billed<b class="num">${num(c.billed)}</b></div><div>Received<b class="num">${num(c.paidAmt)}</b></div><div>Waiting<b class="num" style="${c.late.length?'color:var(--redt)':''}">${num(c.wait)}</b></div></div>
-  <div class="ft"><span class="chip ${risk[0]}" style="white-space:normal;align-self:flex-start">${esc(risk[1])}</span><span class="tiny mut">${c.a.length} invoice${c.a.length>1?'s':''}: ${esc(c.a.map(r=>r['Invoice ID']).join(', '))}</span>
-  <button class="btn s" style="align-self:flex-start" data-act="research" data-c="${esc(c.n)}">Research on the web</button><div class="res" id="res-${esc(c.n.replace(/\W/g,''))}"></div></div></article>`}).join('')}
+ $('#clSub').textContent=`${cl.length} clients from your invoice sheet. Late payers first.`;
+ g.innerHTML=cl.map(c=>{const risk=c.late.length?['r','Late now: '+c.late.map(r=>`${r['Invoice ID']} (${r._late} days)`).join(', ')]:c.paidLate.length?['a',`Paid late before: ${c.paidLate.length} of ${c.paidN}`]:c.paidN?['t','Pays on time']:['g','No payments yet'];const tab=c.late.length?'var(--red)':c.paidLate.length?'var(--amb)':c.paidN?'var(--tea)':'var(--grey)';
+  return `<article class="strip" style="--tab:${tab}"><i></i><div class="col"><div class="crow"><div class="who">${logo(c.n,38)}<div><b style="font-size:16px">${esc(c.n)}</b><small>${esc(c.email)}</small></div></div>
+  <dl class="cnum"><div><dt>Billed</dt><dd class="num">${num(c.billed)}</dd></div><div><dt>Received</dt><dd class="num">${num(c.paidAmt)}</dd></div><div><dt>Waiting</dt><dd class="num" style="${c.late.length?'color:var(--redt)':''}">${num(c.wait)}</dd></div></dl>
+  <div class="crisk"><span class="chip ${risk[0]}" style="white-space:normal">${esc(risk[1])}</span><small>${esc(c.a.map(r=>r['Invoice ID']).join(', '))}</small></div>
+  <button class="btn s" data-act="research" data-c="${esc(c.n)}">Research on the web</button></div><div class="res" id="res-${esc(c.n.replace(/\W/g,''))}"></div></div></article>`}).join('')}
 async function research(c,btn){const box=document.getElementById('res-'+c.replace(/\W/g,''));btn.disabled=true;box.textContent='Searching the web…';const r=await run('research_client',{query:c+' company reviews'});btn.disabled=false;
  if(r.error){box.textContent=r.error;return}box.innerHTML=(r.results||[]).length?r.results.map(x=>`<div>${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`:esc(x.title)}<div class="mut">${esc(x.summary)}</div></div>`).join('')+'<span class="tiny mut">Demo clients are made up, so web results may be about other companies.</span>':'No results.'}
 
@@ -370,8 +370,8 @@ async function loadDocs(q){docsQ=q||'';$('#docInfo').textContent='Searching…';
  if(r&&r.error){docs=[];$('#docInfo').textContent=r.error;renderDocs();return}docs=Array.isArray(r)?r:[r];renderDocs()}
 function renderDocs(){if(!docs){$('#docGrid').innerHTML=mcp||!booted?'':noData('documents');return}
  $('#docInfo').textContent=docs.length?(docsQ?`${docs.length} documents ranked for "${docsQ}". Best match first.`:`${docs.length} documents in the knowledge base.`):'No documents found. Run the Gig Tower Document Loader workflow in n8n, then search again.';
- $('#docGrid').innerHTML=docs.map((d,i)=>{const L=String(d.text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),cl=(L.find(x=>/^client:/i.test(x))||'').replace(/^client:\s*/i,''),title=L[0]||'Document';
-  return `<article class="doc"><div style="display:flex;gap:12px;align-items:center">${logo(cl,36)}<div><b>${esc(cl||'Document')}</b><div class="tiny mut">${esc(title)}</div></div></div>${docsQ?`<span class="rank">Match ${i+1}</span>`:''}<pre>${esc(L.slice(1).join('\n'))}</pre></article>`}).join('')}
+ $('#docGrid').innerHTML=docs.map((d,i)=>{const L=String(d.text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean),cl=(L.find(x=>/^client:/i.test(x))||'').replace(/^client:\s*/i,''),title=(L[0]||'Document').replace(/\s*\(sample[^)]*\)/i,''),body=L.slice(1).filter(x=>!/^client:/i.test(x)),lead=body.slice(0,3),rest=body.slice(3);
+  return `<article class="strip doc" style="--tab:${i===0&&docsQ?'var(--blue)':'var(--grey)'}"><i></i><div class="sb"><div style="display:flex;gap:12px;align-items:flex-start;flex:1">${logo(cl,36)}<div style="flex:1"><div class="stt" style="font-size:16px">${esc(cl||'Document')} <span class="mut" style="font-weight:500">${esc(title)}</span></div>${docsQ?`<div class="smm">${i===0?'Best match':'Match '+(i+1)}</div>`:''}<pre>${esc(lead.join('\n'))}</pre>${rest.length?`<details><summary>Show the full text</summary><pre>${esc(rest.join('\n'))}</pre></details>`:''}</div></div></div></article>`}).join('')}
 async function askDocs(q){const a=$('#docAns');a.textContent='Reading your documents…';
  try{a.textContent=await ai(`Answer this question about the user's contracts and briefs. Use search_documents first, then answer in 2 to 4 short lines and name the document you used.\nQuestion: ${q}`)}catch(e){a.textContent=errMsg(e)}}
 
@@ -379,15 +379,12 @@ async function askDocs(q){const a=$('#docAns');a.textContent='Reading your docum
 let srvInfo=null;
 function ago(t){const s=(Date.now()-t)/1e3;return s<60?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' days ago'}
 function renderServices(){const live=!!lastOk&&!lastErr;
- $('#srvCard').innerHTML=`<div style="flex:1 1 280px"><div class="tiny mut">MCP server</div><div class="big">Gig Tower MCP Server</div><div class="tiny mut">n8n Cloud · MCP Server Trigger · locked with an x-api-key header</div></div>
- <div><div class="tiny mut">Connection</div><div class="num" style="font-size:20px">${live?'Connected':lastErr?'Problem':'Checking…'}</div></div>
- <div><div class="tiny mut">Tools</div><div class="num" style="font-size:20px">${live?'10 of 10':'—'}</div></div>
- <div><div class="tiny mut">Front end</div><div style="font-weight:650">GitHub Pages → n8n webhook</div></div>`;
+ $('#srvCard').innerHTML=[['MCP server','Gig Tower MCP Server',''],['Connection',live?'Connected':lastErr?'Problem':'Checking…',live?'color:var(--teat)':lastErr?'color:var(--redt)':''],['Tools',live?'10 of 10':'—',''],['Lock','x-api-key','']].map(([k,v,st])=>`<div><div class="k">${k}</div><div class="v num" style="font-size:24px;${st}">${esc(v)}</div></div>`).join('');
  const groups=[...new Set(TOOLS.map(t=>t.g))];
- $('#toolCols').innerHTML=groups.map(g=>`<div class="tgrp"><h3>${esc(g)}</h3>${TOOLS.filter(t=>t.g===g).map(t=>{const l=LOG[t.n],ts=tested[t.n],ok=l?l.ok:null;const kc=t.k==='reads'?'t':t.k==='draft only'?'b':'a';const canTest=!t.w&&t.n!=='read_email_thread';
-  return `<div class="tool"><span class="dot ${ok===true?'ok':ok===false?'bad':''}" aria-hidden="true"></span><div><b>${esc(t.n)}</b> <span class="chip ${kc}">${esc(t.k)}</span> <span class="tiny mut">${esc(t.app)}</span></div>${canTest?`<button class="btn s" data-act="test" data-t="${t.n}">Test</button>`:'<span class="tiny mut">'+(t.w?'no test: writes':'tested in chat')+'</span>'}<div class="d">${esc(t.d)}</div><div class="lu">${l?`Last used ${ago(l.at)} · ${l.ok?'worked':'failed: '+esc(l.err)}${l.ms?' · '+l.ms+' ms':''}`:'Not used from this browser yet'}${ts?' · Test: '+esc(ts):''}</div></div>`}).join('')}</div>`).join('');
+ $('#toolCols').innerHTML=groups.map(g=>`<section class="tgrp"><h3>${esc(g)}</h3><div class="tlist">${TOOLS.filter(t=>t.g===g).map(t=>{const l=LOG[t.n],ts=tested[t.n],ok=l?l.ok:null;const kc=t.k==='reads'?'t':t.k==='draft only'?'b':'a';const canTest=!t.w&&t.n!=='read_email_thread';
+  return `<div class="tr"><span class="dot ${ok===true?'ok':ok===false?'bad':''}" aria-hidden="true"></span><div><b>${esc(t.n)}</b> <span class="chip ${kc}">${esc(t.k)}</span> <span class="tiny mut">${esc(t.app)}</span></div>${canTest?`<button class="btn s" data-act="test" data-t="${t.n}">Test</button>`:'<span class="tiny mut">'+(t.w?'writes, no test':'used in chat')+'</span>'}<div class="d">${esc(t.d)}</div><div class="lu">${l?`Last used ${ago(l.at)}, ${l.ok?'worked':'failed: '+esc(l.err)}${l.ms?', '+l.ms+' ms':''}`:'Not used from this browser yet'}${ts?'. Test: '+esc(ts):''}</div></div>`}).join('')}</div></section>`).join('');
  $('#kbCard').innerHTML=`<b>Knowledge base (RAG):</b> memory key <b>gig_tower_docs</b> in an n8n Simple Vector Store, filled by the <b>Gig Tower Document Loader</b> workflow from the Gig Tower Contracts folder. ${docs?`${docs.length} documents found in the last search.`:''} <span class="mut">The store lives in n8n's memory: after an n8n restart, run the loader again.</span>`}
-const TESTS={calculator:['calculator',{input:'34 * 36'},r=>'34 × 36 = '+r],get_invoices:['get_invoices',{},r=>(r.length||0)+' invoices read'],scan_client_emails:['scan_client_emails',{Search:'newer_than:7d'},r=>(r.length||0)+' emails found (not shown)'],check_availability:['check_availability',{Start_Time:TODAY+'T00:00:00+05:00',End_Time:TODAY+'T23:59:00+05:00'},r=>(Array.isArray(r)?r.length:0)+' busy slots today'],search_documents:['search_documents',{input:'late fee'},r=>(r.length||0)+' documents returned'],research_client:['research_client',{query:'freelancer payment reminder tips'},r=>((r.results||[]).length)+' web results']};
+const TESTS={calculator:['calculator',{input:'34 * 36'},r=>'34 × 36 = '+r],get_invoices:['get_invoices',{},r=>{const n=r.length||0;return n+' invoice'+(n===1?'':'s')+' read'}],scan_client_emails:['scan_client_emails',{Search:'newer_than:7d'},r=>{const n=r.length||0;return n+' email'+(n===1?'':'s')+' found (not shown)'}],check_availability:['check_availability',{Start_Time:TODAY+'T00:00:00+05:00',End_Time:TODAY+'T23:59:00+05:00'},r=>(Array.isArray(r)?r.length:0)+' busy slots today'],search_documents:['search_documents',{input:'late fee'},r=>{const n=r.length||0;return n+' document'+(n===1?'':'s')+' returned'}],research_client:['research_client',{query:'freelancer payment reminder tips'},r=>((r.results||[]).length)+' web results']};
 async function test(n){const T=TESTS[n];if(!T)return;tested[n]='running…';renderServices();const r=await run(T[0],T[1]);tested[n]=r&&r.error?'failed: '+r.error:T[2](r);renderServices()}
 
 /* ---------- ASSISTANT ---------- */
